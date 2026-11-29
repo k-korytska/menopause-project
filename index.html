@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>It's not just a hot flash · Menopause, unseen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+    <header class="hero" id="top">
+  <nav class="nav container" aria-label="Main">
+    <a class="brand" href="#top">Menopause, unseen</a>
+    <ul class="nav__links">
+      <li><a href="#monsters">Monsters</a></li>
+      <li><a href="#facts">Facts</a></li>
+      <li><a href="#voices">Voices</a></li>
+      <li><a href="#support">How to be there</a></li>
+      <li><a class="btn btn--coral btn--sm" href="#trailer">Watch trailer</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero__main container">
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">A campaign about (peri)menopause for the people around her</p>
+      <h1>It's not just a hot flash.</h1>
+      <p class="hero__sub">Meet what she's been living with</p>
+    </div>
+    <figure class="trailer" id="trailer">
+      <div class="trailer__frame" data-trailer>
+        <img src="assets/trailer-poster.png" alt="Still from the trailer">
+        <button class="play" type="button" aria-label="Play trailer"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 3l16 10L7 23z" fill="currentColor"/></svg></button>
+        <span class="trailer__tag">Trailer · first-person film, 3 min</span>
+      </div>
+      <figcaption>Watch it through her eyes. Then meet the monsters one by one.</figcaption>
+    </figure>
+  </div>
+
+  <ul class="parade" aria-hidden="true">
+    <li><img src="assets/vertigo.png" alt=""></li>
+    <li><img src="assets/hot-flush.png" alt=""></li>
+    <li><img src="assets/ghost.png" alt=""></li>
+    <li><img src="assets/heart.png" alt=""></li>
+    <li><img src="assets/memory.png" alt=""></li>
+    <li><img src="assets/digestion.png" alt=""></li>
+    <li><img src="assets/brain-fog.png" alt=""></li>
+    <li><img src="assets/tinnitus.png" alt=""></li>
+  </ul>
+</header>
+
+<main>
+<section class="monsters" id="monsters" aria-labelledby="monsters-title">
+  <div class="container section-head">
+    <div>
+      <p class="eyebrow">The main monsters</p>
+      <h2 id="monsters-title">Eight you'll meet first.</h2>
+    </div>
+    <div class="rail-nav">
+      <button class="icon-btn" type="button" data-rail="prev" aria-label="Previous monsters">←</button>
+      <button class="icon-btn icon-btn--dark" type="button" data-rail="next" aria-label="Next monsters">→</button>
+    </div>
+  </div>
+
+  <div class="rail" data-rail-track tabindex="0" aria-label="Monster cards, scroll horizontally">
+    <article class="mcard" style="--bg:#E6DDEB;--a:#6B4A7E">
+      <div class="mcard__art"><img src="assets/brain-fog.png" alt="The Fogger, the brain fog monster" loading="lazy"></div>
+      <div class="mcard__body">
+        <p class="label">Brain fog</p>
+        <h3>The Fogger</h3>
+        <p class="mcard__what">Words go missing and focus slips.</p>
+        <div class="mcard__do"><p class="label label--a">What you can do</p><p>Give her time. Don’t finish her sentences.</p></div>
+      </div>
+    </article>
+    <article class="mcard" style="--bg:#F9E1D6;--a:#B5502D">
+      <div class="mcard__art"><img src="assets/hot-flush.png" alt="The Heat, the hot flush monster" loading="lazy"></div>
+      <div class="mcard__body">
+        <p class="label">Heat</p>
+        <h3>The Heat</h3>
+        <p class="mcard__what">Sudden flushes and night sweats.</p>
+        <div class="mcard__do"><p class="label label--a">What you can do</p><p>Open a window, keep water close, skip the comments.</p></div>
+      </div>
+    </article>
+    <article class="mcard" style="--bg:#F2DCDA;--a:#A64A44">
+      <div class="mcard__art"><img src="assets/heart.png" alt="The Flutter, the heart palpitation monster" loading="lazy"></div>
+      <div class="mcard__body">
+        <p class="label">Heart</p>
+        <h3>The Flutter</h3>
+        <p class="mcard__what">A racing heart out of nowhere.</p>
+        <div class="mcard__do"><p class="label label--a">What you can do</p><p>Stay calm with her. If it keeps happening, encourage a check-up.</p></div>
+      </div>
+    </article>
+    <article class="mcard" style="--bg:#E3E9EE;--a:#4F6577">
+      <div class="mcard__art"><img src="assets/ghost.png" alt="The Ghost, the low mood monster" loading="lazy"></div>
+      <div class="mcard__body">
+        <p class="label">Mood</p>
+        <h3>The Ghost</h3>
+        <p class="mcard__what">Feeling low, distant, not herself.</p>
+        <div class="mcard__do"><p class="label label--a">What you can do</p><p>Check in without trying to fix. Ask what would help.</p></div>
+      </div>
+    </article>
+    <article class="mcard" style="--bg:#F6E3E0;--a:#9A4A45">
+      <div class="mcard__art"><img src="assets/digestion.png" alt="The Bloat, the digestion monster" loading="lazy"></div>
+      <div class="mcard__body">
+        <p class="label">Gut</p>
+        <h3>The Bloat</h3>
+        <p class="mcard__what">Bloating and a digestion that changes.</p>
+        <div class="mcard__do"><p class="label label--a">What you can do</p><p>Ask before planning meals. No jokes.</p></div>
+      </div>
+    </article>
+    <article class="mcard" style="--bg:#ECE5F0;--a:#7A5C9A">
+      <div class="mcard__art"><img src="assets/tinnitus.png" alt="The Ringer, the tinnitus monster" loading="lazy"></div>
+      <div class="mcard__body">
+        <p class="label">Ear</p>
+        <h3>The Ringer</h3>
+        <p class="mcard__what">Ringing and sensitivity to noise.</p>
+        <div class="mcard__do"><p class="label label--a">What you can do</p><p>Turn the volume down. Offer a quiet room.</p></div>
+      </div>
+    </article>
+    <article class="mcard" style="--bg:#DFE9E1;--a:#3F6A4B">
+      <div class="mcard__art"><img src="assets/memory.png" alt="The Glitch, the memory monster" loading="lazy"></div>
+      <div class="mcard__body">
+        <p class="label">Memory</p>
+        <h3>The Glitch</h3>
+        <p class="mcard__what">Names, plans and words slip away.</p>
+        <div class="mcard__do"><p class="label label--a">What you can do</p><p>Share lists and reminders, and don’t make it a thing.</p></div>
+      </div>
+    </article>
+    <article class="mcard" style="--bg:#E8E0F0;--a:#6A4C8A">
+      <div class="mcard__art"><img src="assets/vertigo.png" alt="The Spiral, the vertigo monster" loading="lazy"></div>
+      <div class="mcard__body">
+        <p class="label">Vertigo</p>
+        <h3>The Spiral</h3>
+        <p class="mcard__what">The room tilts and the world spins.</p>
+        <div class="mcard__do"><p class="label label--a">What you can do</p><p>Let her sit down. Stay close and stay quiet until it passes.</p></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="container all72">
+    <div class="all72__copy">
+      <h3>And these are only eight.</h3>
+      <p>Menopause can show up in up to 72 ways. Everyone meets a different few.</p>
+      <a class="btn btn--dark" href="https://europepmc.org/article/med/40300182">Learn more about the research</a>
+    </div>
+    <div class="dots" role="img" aria-label="72 dots, 8 of them coloured: the monsters you just met">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+</section>
+
+<section class="facts" id="facts" aria-labelledby="facts-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="facts-title">A long transition, not one moment.</h2>
+      <p class="lede">What the science says</p>
+    </div>
+    <div class="bento">
+      <article class="fact fact--big">
+        <h3>It can start years before periods stop.</h3>
+        <p>[Verified line on perimenopause.]</p>
+        <a class="src" href="#">[Source: WHO / NHS]</a>
+      </article>
+      <article class="fact fact--lilac"><h3>It goes far beyond hot flashes.</h3><p>[Verified line.] <a class="src" href="#">[Source]</a></p></article>
+      <article class="fact fact--sage"><h3>It is different for everyone.</h3><p>[Verified line.] <a class="src" href="#">[Source]</a></p></article>
+      <article class="fact fact--peach"><h3>Help exists, and it works.</h3><p>[Verified line.] <a class="src" href="#">[Source]</a></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="voices" id="voices" aria-labelledby="voices-title">
+  <div class="container voices__grid">
+    <figure class="voices__main">
+      <p class="eyebrow" id="voices-title">In her words</p>
+      <blockquote>“I thought I was losing my mind.”</blockquote>
+      <figcaption>[Name, age]</figcaption>
+    </figure>
+    <div class="voices__side">
+      <blockquote class="bubble">“[Second voice]”</blockquote>
+      <blockquote class="bubble bubble--right">“[Third voice]”</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- support section -->
+<section class="support" id="support" aria-labelledby="support-title">
+  <div class="container support__grid">
+    <div>
+      <p class="eyebrow eyebrow--green">How to support her</p>
+      <h2 id="support-title">Small words matter.</h2>
+      <p class="lede">Three things worth saying.</p>
+      <ul class="phrases">
+        <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>“What would help right now?”</li>
+        <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>“I’m not going anywhere.”</li>
+        <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>“Tell me what today is like.”</li>
+      </ul>
+    </div>
+    <section class="quiz" aria-labelledby="quiz-title" data-quiz>
+      <div class="quiz__top">
+        <p class="eyebrow eyebrow--light">What would you say?</p>
+        <p class="quiz__step" data-quiz-step>Question 1 of 3</p>
+      </div>
+      <div class="quiz__bar" aria-hidden="true"><span data-quiz-bar></span></div>
+
+      <div data-quiz-stage>
+        <h3 id="quiz-title" tabindex="-1" data-quiz-q>She loses her train of thought mid-sentence and goes quiet.</h3>
+        <div class="quiz__options" role="group" aria-labelledby="quiz-title" data-quiz-options>
+          <!-- options are rendered by script.js -->
+          <button class="opt" type="button">“Just relax, it’s nothing.”</button>
+          <button class="opt" type="button">“Take your time. I’m listening.”</button>
+          <button class="opt" type="button">“Don’t worry, I forget things too.”</button>
+        </div>
+        <div class="quiz__feedback" aria-live="polite" data-quiz-feedback hidden></div>
+        <div class="quiz__actions">
+          <button class="btn btn--coral" type="button" data-quiz-next hidden>Next</button>
+        </div>
+      </div>
+
+      <div class="quiz__final" data-quiz-final hidden>
+        <p class="quiz__score" data-quiz-score></p>
+        <p class="quiz__summary" data-quiz-summary></p>
+        <p class="label label--light">Take these with you</p>
+        <ul class="quiz__recap" data-quiz-recap></ul>
+        <button class="btn btn--coral" type="button" data-quiz-restart>Start over</button>
+      </div>
+    </section>
+  </div>
+</section>
+<!-- previous support section
+<section class="support" id="support" aria-labelledby="support-title">
+  <div class="container support__grid">
+    <div>
+      <p class="eyebrow eyebrow--green">How to support her</p>
+      <h2 id="support-title">Small words matter.</h2>
+      <p class="lede">Three things worth saying.</p>
+      <ul class="phrases">
+        <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>“What would help right now?”</li>
+        <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>“I’m not going anywhere.”</li>
+        <li><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>“Tell me what today is like.”</li>
+      </ul>
+    </div>
+    <section class="quiz" aria-labelledby="quiz-title" data-quiz>
+      <p class="eyebrow eyebrow--light">What would you say?</p>
+      <h3 id="quiz-title">She forgets a word mid-sentence.</h3>
+      <div class="quiz__options">
+        <button class="opt" type="button">“Just relax.”</button>
+        <button class="opt opt--good" type="button">“Take your time. I’m listening.”</button>
+        <button class="opt" type="button">“Is it that time again?”</button>
+      </div>
+      <p class="quiz__result" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</section>
+-->
+
+<section class="talk" id="talk" aria-labelledby="talk-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="talk-title">Start the conversation.</h2>
+      <p class="lede">Five questions that open a door without pushing.</p>
+    </div>
+    <ul class="qgrid">
+      <li class="qcard" style="--bg:#E3D8EF"><img src="assets/vertigo.png" alt="" loading="lazy"><p>[Question one]</p></li>
+      <li class="qcard" style="--bg:#F9E1D6"><img src="assets/hot-flush.png" alt="" loading="lazy"><p>[Question two]</p></li>
+      <li class="qcard" style="--bg:#DDE9DF"><img src="assets/memory.png" alt="" loading="lazy"><p>[Question three]</p></li>
+      <li class="qcard" style="--bg:#E3E9EE"><img src="assets/ghost.png" alt="" loading="lazy"><p>[Question four]</p></li>
+      <li class="qcard" style="--bg:#F6E3E0"><img src="assets/heart.png" alt="" loading="lazy"><p>[Question five]</p></li>
+      <li class="qcard qcard--dark"><p>Take them with you.</p><a class="btn btn--coral btn--sm" href="#postcards">Get the postcards</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="join" id="join" aria-labelledby="join-title">
+  <div class="container">
+    <p class="eyebrow eyebrow--light" id="join-title">Words from the people around her</p>
+    <ul class="notes">
+      <li>“We have a rule in our friend group: cancel plans last minute without guilt whenever the fatigue hits.”</li>
+      <li>“Take it easy today, sending big hugs.” <span>Mia</span></li>
+      <li>“Remember that this transition is temporary, even on the days it feels endless.”</li>
+      <li>“Sending extra patience and love your way.” <span>Sophia</span></li>
+      <li>“On low-energy days, we’ll skip the heavy weights and just go for a slow walk instead.”</li>
+      <li>“I learned that keeping the bedroom freezing cold is the easiest way to show I love my wife.”</li>
+      <li>“You’re doing amazing, even on the tough days.” <span>Sam</span></li>
+      <li>“I learned that normalizing menopause starts with me asking how you’re <em>really</em> feeling.”</li>
+    </ul>
+    <div class="join__cards">
+      <article class="jcard jcard--lilac">
+        <h3>Make your own monster card.</h3>
+        <p>Pick a symptom, add a line, print it or send it.</p>
+        <a class="btn btn--dark" href="#card-maker">Create a card</a>
+      </article>
+      <article class="jcard jcard--coral">
+        <h3>Donate your voice.</h3>
+        <p>Share a sentence about what you live with. It may appear on this page.</p>
+        <a class="btn btn--dark" href="#share">Share your story</a>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="brand">Menopause, unseen</p>
+      <p class="footer__note">A campaign about what is rarely seen. Not medical advice; see a doctor about your own symptoms.</p>
+    </div>
+    <div><p class="label label--light">Contact</p><p>[email]<br>[social]</p></div>
+    <div><p class="label label--light">References</p><p>WHO · NHS<br>[more sources]</p></div>
+  </div>
+</footer>
+
+<script src="scripts/script.js" defer></script>
+
+
+</body>
+</html>

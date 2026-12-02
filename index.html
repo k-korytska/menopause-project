@@ -25,7 +25,7 @@
 
   <div class="hero__main container">
     <div class="hero__copy">
-      <p class="eyebrow eyebrow--light">A campaign about (peri)menopause for the people around her</p>
+      <p class="eyebrow eyebrow--light">A campaign about (peri)menopause for the people around her.</p>
       <h1>It's not just a hot flush.</h1>
       <p class="hero__sub">Meet what she's been living with</p>
     </div>
@@ -206,17 +206,22 @@
       </div>
       <div class="quiz__bar" aria-hidden="true"><span data-quiz-bar></span></div>
 
-      <div data-quiz-stage>
-        <h3 id="quiz-title" tabindex="-1" data-quiz-q>She loses her train of thought mid-sentence and goes quiet.</h3>
+      <div class="quiz__stage" data-quiz-stage>
+        <div class="quiz__head">
+          <h3 id="quiz-title" tabindex="-1" data-quiz-q>She loses her train of thought mid-sentence and goes quiet.</h3>
+          <p class="quiz__context" data-quiz-context></p>
+        </div>
         <div class="quiz__options" role="group" aria-labelledby="quiz-title" data-quiz-options>
           <!-- options are rendered by script.js -->
           <button class="opt" type="button">“Just relax, it’s nothing.”</button>
           <button class="opt" type="button">“Take your time. I’m listening.”</button>
           <button class="opt" type="button">“Don’t worry, I forget things too.”</button>
         </div>
-        <div class="quiz__feedback" aria-live="polite" data-quiz-feedback hidden></div>
+        <div class="quiz__feedback" aria-live="polite" data-quiz-feedback>
+          <p class="fb__hint">Choose an answer to see how it lands.</p>
+        </div>
         <div class="quiz__actions">
-          <button class="btn btn--coral" type="button" data-quiz-next hidden>Next</button>
+          <button class="btn btn--coral is-off" type="button" data-quiz-next disabled>Next</button>
         </div>
       </div>
 

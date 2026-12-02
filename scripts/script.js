@@ -127,7 +127,7 @@
     ),
   );
 
-  /* 3. "What would you say?" — 3 scenarios, feedback, Next, Start over */
+  /* 3. "What would you say?" — 3 scenarios, fixed-height card, Next, Start over */
   const quiz = $('[data-quiz]');
   if (quiz) {
     // level: 2 = very supportive, 1 = partly supportive, 0 = not very supportive
@@ -140,69 +140,69 @@
       {
         q: 'She loses her train of thought mid-sentence and goes quiet.',
         context:
-          'Brain fog can make words and thoughts slip away for a moment. Many women find it frustrating, and some worry something is wrong with them. Pressure makes it harder to find the thread again.',
+          'Brain fog can make a thought slip away. Pressure makes it harder to find again.',
         better: 'Take your time. I’m listening.',
         options: [
           {
             text: 'Just relax, it’s nothing.',
             level: 0,
-            note: 'It brushes the feeling aside. She can’t relax her way out of it, and she may hear that she’s overreacting.',
+            note: 'It brushes the feeling aside. She can’t relax her way out of it.',
           },
           {
             text: 'Take your time. I’m listening.',
             level: 2,
-            note: 'It takes the pressure off, gives her time and tells her you are with her.',
+            note: 'It removes the pressure and tells her you are with her.',
           },
           {
             text: 'Don’t worry, I forget things too.',
             level: 1,
-            note: 'Kind, and it comes from a good place. But it can make what she feels sound smaller than it is.',
+            note: 'Kind, but it can make what she feels sound smaller than it is.',
           },
         ],
       },
       {
         q: 'It’s 3 a.m. She’s awake again after another night sweat.',
         context:
-          'Night sweats can wake her several times and leave her exhausted the next day. Tiredness makes everything else harder, and it’s easy for her to feel like a burden.',
+          'Night sweats can wake her again and again, and leave her exhausted the next day.',
         better: 'Shall I open the window and get you some water?',
         options: [
           {
             text: 'Again? Maybe you should skip the coffee.',
             level: 0,
-            note: 'It turns something she can’t control into something she did wrong, and guesses a cause nobody asked about.',
+            note: 'It turns a symptom she can’t control into something she did wrong.',
           },
           {
             text: 'Go back to sleep, you’ll be fine.',
             level: 1,
-            note: 'You want to comfort her, but nothing changes for her right now. She may feel unheard.',
+            note: 'Well meant, but nothing changes for her right now. She may feel unheard.',
           },
           {
             text: 'Shall I open the window and get you some water?',
             level: 2,
-            note: 'Practical, calm and free of blame. It shows you noticed and offers real help.',
+            note: 'Calm, practical and free of blame. It shows you noticed.',
           },
         ],
       },
       {
         q: 'She snaps at you, then says she doesn’t know where that came from.',
         context:
-          'Hormonal changes can affect mood, sleep and patience. Many women feel guilty afterwards, and some feel they are no longer themselves.',
+          'Hormonal changes can affect mood and patience. Many women feel guilty afterwards.',
         better: 'Thanks for telling me. Do you want company or space?',
         options: [
           {
             text: 'Thanks for telling me. Do you want company or space?',
             level: 2,
-            note: 'It meets her honesty with kindness, doesn’t judge, and lets her decide what she needs.',
+            note: 'It meets her honesty with kindness and lets her decide what she needs.',
           },
           {
             text: 'You’re overreacting.',
             level: 0,
-            note: 'It makes her feelings the problem. That can deepen the guilt and close the conversation.',
+            note: 'It makes her feelings the problem and can close the conversation.',
           },
           {
             text: 'It’s okay, let’s just forget it.',
             level: 1,
-            note: 'Gentle and well meant. But skipping past it can leave her alone with the feeling. A small question helps more.',
+            note: 'Gentle, but skipping past it can leave her alone with the feeling.',
           },
         ],
       },
@@ -211,6 +211,7 @@
     const stage = $('[data-quiz-stage]', quiz);
     const finalBox = $('[data-quiz-final]', quiz);
     const qEl = $('[data-quiz-q]', quiz);
+    const ctxEl = $('[data-quiz-context]', quiz);
     const optsEl = $('[data-quiz-options]', quiz);
     const fbEl = $('[data-quiz-feedback]', quiz);
     const nextBtn = $('[data-quiz-next]', quiz);
@@ -218,6 +219,7 @@
     const barEl = $('[data-quiz-bar]', quiz);
     const restartBtn = $('[data-quiz-restart]', quiz);
     let index = 0;
+    let picked = null;
     let answers = [];
 
     const make = (tag, cls, text) => {
@@ -226,6 +228,8 @@
       if (text) n.textContent = text;
       return n;
     };
+    const hint = () =>
+      make('p', 'fb__hint', 'Choose an answer to see how it lands.');
 
     const setProgress = (done) => {
       stepEl.textContent = done
@@ -236,14 +240,16 @@
 
     const renderQuestion = (focus) => {
       const s = SCENARIOS[index];
+      picked = null;
       finalBox.hidden = true;
       stage.hidden = false;
       setProgress(false);
       qEl.textContent = s.q;
+      ctxEl.textContent = s.context;
       optsEl.replaceChildren();
-      fbEl.hidden = true;
-      fbEl.replaceChildren();
-      nextBtn.hidden = true;
+      fbEl.replaceChildren(hint());
+      nextBtn.disabled = true;
+      nextBtn.classList.add('is-off');
       s.options.forEach((o, i) => {
         const b = make('button', 'opt', `“${o.text}”`);
         b.type = 'button';
@@ -253,40 +259,34 @@
       if (focus) qEl.focus({ preventScroll: true });
     };
 
-    const answer = (i) => {
+    // silent = true is used while measuring: no focus, nothing is recorded
+    const answer = (i, silent) => {
       const s = SCENARIOS[index];
-      const picked = s.options[i];
-      answers[index] = picked.level;
+      const o = s.options[i];
+      picked = i;
+      if (!silent) answers[index] = o.level;
       $$('.opt', optsEl).forEach((b, k) => {
         b.disabled = true;
-        if (k === i) b.classList.add('is-picked');
-        if (s.options[k].level === 2) b.classList.add('is-best');
+        b.classList.toggle('is-picked', k === i);
+        b.classList.toggle('is-best', s.options[k].level === 2);
       });
-      const lv = LEVELS[picked.level];
+      const lv = LEVELS[o.level];
       fbEl.replaceChildren(
         make('span', `badge ${lv.cls}`, lv.label),
-        make('p', 'fb__note', picked.note),
-        make('p', 'fb__label', 'What may be going on'),
-        make('p', 'fb__text', s.context),
+        make('p', 'fb__note', o.note),
       );
-      if (picked.level < 2) {
-        fbEl.append(
-          make('p', 'fb__label', 'A better way to say it'),
-          make('p', 'fb__better', `“${s.better}”`),
-        );
+      if (o.level < 2) {
+        fbEl.append(make('p', 'fb__better', `Try: “${s.better}”`));
       }
-      fbEl.hidden = false;
       nextBtn.textContent =
         index === SCENARIOS.length - 1 ? 'See results' : 'Next';
-      nextBtn.hidden = false;
-      nextBtn.focus({ preventScroll: true });
+      nextBtn.disabled = false;
+      nextBtn.classList.remove('is-off');
+      if (!silent) nextBtn.focus({ preventScroll: true });
     };
 
-    const renderFinal = () => {
-      const score = answers.filter((l) => l === 2).length;
+    const fillFinal = (score) => {
       const total = SCENARIOS.length;
-      stage.hidden = true;
-      setProgress(true);
       $('[data-quiz-score]', quiz).textContent =
         `${score} of ${total} most supportive`;
       $('[data-quiz-summary]', quiz).textContent =
@@ -295,13 +295,61 @@
           : score > 0
             ? 'Good instincts. A calm offer or a question beats advice or a joke.'
             : 'Easy to do, even with the best intentions. Try offering time or help instead of advice.';
-      const recap = $('[data-quiz-recap]', quiz);
-      recap.replaceChildren(
+      $('[data-quiz-recap]', quiz).replaceChildren(
         ...SCENARIOS.map((s) => make('li', '', `“${s.better}”`)),
       );
+    };
+
+    /* Keep the card the same height in every state: render each question with each
+       answer (and the final screen), take the tallest, and use it as the minimum
+       height (--stage-h). The card's current height is locked while measuring so
+       the page below it does not move. */
+    let measureDirty = false;
+    const measure = () => {
+      if (stage.hidden) {
+        measureDirty = true;
+        return;
+      }
+      const keepIndex = index;
+      const keepPick = picked;
+      quiz.style.minHeight = `${quiz.offsetHeight}px`;
+      quiz.classList.add('is-measuring');
+      quiz.style.removeProperty('--stage-h');
+      let max = 0;
+      SCENARIOS.forEach((s, si) => {
+        index = si;
+        renderQuestion(false);
+        max = Math.max(max, stage.offsetHeight);
+        s.options.forEach((_, oi) => {
+          answer(oi, true);
+          max = Math.max(max, stage.offsetHeight);
+        });
+      });
+      stage.hidden = true;
       finalBox.hidden = false;
-      $('.quiz__score', quiz).setAttribute('tabindex', '-1');
-      $('.quiz__score', quiz).focus({ preventScroll: true });
+      [0, 1, SCENARIOS.length].forEach((score) => {
+        fillFinal(score);
+        max = Math.max(max, finalBox.offsetHeight);
+      });
+      finalBox.hidden = true;
+      stage.hidden = false;
+      index = keepIndex;
+      renderQuestion(false);
+      if (keepPick !== null) answer(keepPick, true);
+      quiz.style.setProperty('--stage-h', `${Math.ceil(max)}px`);
+      quiz.classList.remove('is-measuring');
+      quiz.style.minHeight = '';
+      measureDirty = false;
+    };
+
+    const renderFinal = () => {
+      stage.hidden = true;
+      setProgress(true);
+      fillFinal(answers.filter((l) => l === 2).length);
+      finalBox.hidden = false;
+      const sc = $('[data-quiz-score]', quiz);
+      sc.setAttribute('tabindex', '-1');
+      sc.focus({ preventScroll: true });
     };
 
     nextBtn.addEventListener('click', () => {
@@ -314,8 +362,29 @@
       index = 0;
       answers = [];
       renderQuestion(true);
+      if (measureDirty) measure();
     });
+
     renderQuestion(false);
+    measure();
+    if (document.fonts && document.fonts.ready)
+      document.fonts.ready.then(measure);
+
+    // Re-measure only when the card's WIDTH changes (rotation, window resize).
+    // Mobile browsers fire "resize" whenever the address bar shows or hides while
+    // scrolling; reacting to that rebuilt the card mid-scroll and made it jump.
+    let lastWidth = quiz.clientWidth;
+    let resizeTimer;
+    const onWidthChange = () => {
+      const w = quiz.clientWidth;
+      if (w === lastWidth) return;
+      lastWidth = w;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(measure, 150);
+    };
+    if ('ResizeObserver' in window)
+      new ResizeObserver(onWidthChange).observe(quiz);
+    else addEventListener('resize', onWidthChange);
   }
 
   /* 4. Monsters in the hero drift toward the cursor (fine pointers only) */

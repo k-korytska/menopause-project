@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>It's not just a hot flush · Menopause, unseen</title>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-59Z7BJCD"></script>
+<script async src="https://googletagmanager.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Patrick+Hand&display=swap" rel="stylesheet">
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -12,6 +15,7 @@
 
   gtag('config', 'G-4E86P2PN03');
 </script>
+<script src="https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap">
@@ -19,6 +23,61 @@
       <link rel="icon" type="image/x-icon" href="/assets/favicon.svg">
 </head>
 <body>
+
+ <div class="card-overlay" id="card-overlay">
+
+  <div class="card-modal">
+
+    <button class="modal-close" id="close-card-maker"
+      aria-label="Close postcard maker">
+      &times;
+    </button>
+
+    <div class="modal-header">
+      <h2>Create your postcard</h2>
+      <p>Choose your background, illustration and message.</p>
+    </div>
+
+    <div class="editor">
+
+      <div class="options">
+
+        <div>
+          <h3>Choose a background</h3>
+          <div id="background-options" class="option-grid"></div>
+        </div>
+
+        <div>
+          <h3>Choose an illustration</h3>
+          <div id="illustration-options" class="option-grid"></div>
+        </div>
+
+        <div>
+          <h3>Choose a message</h3>
+          <div id="message-options" class="option-grid"></div>
+        </div>
+
+      </div>
+
+      <div class="preview-section">
+        <h3>Your postcard</h3>
+
+        <div id="postcard" class="postcard">
+          <p id="postcard-message"></p>
+          <img id="postcard-illustration" alt="">
+        </div>
+
+        <button id="download-pdf" class="btn btn--dark">
+          Download PDF
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+  
     <header class="hero" id="top">
   <nav class="nav container" aria-label="Main">
     <a class="brand" href="#top">Menopause, unseen</a>
@@ -145,7 +204,7 @@
         <div class="mcard__do"><p class="label label--a">What you can do</p><p>Let her sit down. Stay close and stay quiet until it passes.</p></div>
       </div>
     </article>
-         <article class="mcard" style="--bg:#E6E9EB;--a:#59646D">
+     <article class="mcard" style="--bg:#E6E9EB;--a:#59646D">
       <div class="mcard__art"><img src="assets/needle.png" alt="The Ghost, the low mood monster" loading="lazy"></div>
       <div class="mcard__body">
         <p class="label">Nerves</p>
@@ -162,7 +221,7 @@
       <p>Menopause can show up in up to 72 ways. Everyone meets a different few.</p>
       <a class="btn btn--dark" href="https://europepmc.org/article/med/40300182">Learn more about the research</a>
     </div>
-    <div class="dots" role="img" aria-label="72 dots, 8 of them coloured: the monsters you just met">
+    <div class="dots" role="img" aria-label="72 dots, 9 of them coloured: the monsters you just met">
       <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -312,10 +371,12 @@
     </ul>
     <div class="join__cards">
       <article class="jcard jcard--lilac">
-        <h3>Make your own monster card.</h3>
-        <p>Pick a symptom, add a line, print it or send it.</p>
-        <a class="btn btn--dark" href="#card-maker">Create a card</a>
-      </article>
+  <h3>Make your own monster card.</h3>
+  <p>Pick a symptom, add a line, print it or send it.</p>
+  <button class="btn btn--dark" id="open-card-maker">
+    Create a card
+  </button>
+</article>
       <article class="jcard jcard--coral">
         <h3>Donate your voice.</h3>
         <p>Share a sentence about what you live with. It may appear on this page.</p>
@@ -330,13 +391,12 @@
   <div class="container footer__grid">
     <div>
       <p class="brand">Menopause, unseen</p>
-      <p class="footer__note">A campaign about what is rarely seen. Not medical advice; see a doctor about your own symptoms.</p>
+      <p class="footer__note">PeriMonsters is a student project by the Master Digital Design at Amsterdam University of Applied Sciences (HvA).  It is not medical advice. If you have questions about perimenopause, please talk to your doctor.</p>
     </div>
     <div><p class="label label--light">Contact</p><p>[email]<br>[social]</p></div>
     <div><p class="label label--light">References</p><p>Europe PMC · WHO · nih.gov · <br>The American Journal of Medicine</p></div>
   </div>
 </footer>
-
 <script src="scripts/script.js" defer></script>
 
 

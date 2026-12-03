@@ -209,6 +209,82 @@ section{
 .dots i:nth-child(8){background:#7A5C9A}
 .dots i:nth-child(9){background:#E6E9EB}
 
+.dots i {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Tooltip */
+
+.dots i::after {
+  content: attr(data-tooltip);
+
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, 5px);
+
+  width: max-content;
+  max-width: 190px;
+  padding: 9px 13px;
+
+  background: var(--night);
+  color: var(--white);
+  border-radius: 10px;
+
+  font: 500 13px/1.35 var(--sans);
+  text-align: center;
+  white-space: normal;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Small arrow */
+
+.dots i::before {
+  content: "";
+  position: absolute;
+  z-index: 21;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  border: 5px solid transparent;
+  border-top-color: var(--night);
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+}
+
+/* Show on hover, keyboard focus or click */
+
+.dots i:hover::after,
+.dots i:hover::before,
+.dots i:focus-visible::after,
+.dots i:focus-visible::before,
+.dots i.is-active::after,
+.dots i.is-active::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dots i:hover::after,
+.dots i:focus-visible::after,
+.dots i.is-active::after {
+  transform: translate(-50%, 0);
+}
+
+.dots i:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 4px;
+}
+
 /* facts */
 .facts{background:var(--white)}
 .bento{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:repeat(3,136px);gap:16px}

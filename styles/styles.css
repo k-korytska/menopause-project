@@ -306,8 +306,10 @@ section{
 
 /* join */
 .join{background:var(--plum);color:var(--white)}
-/* .notes{columns:3;column-gap:48px;margin:32px 0 72px} */
-.notes li:nth-child(3n+2){padding-left:24px}
+
+.notes{columns:3;column-gap:48px;}
+
+
 .notes li span{display:block;margin-top:6px;font:500 13px var(--sans);font-style:normal;color:var(--muted-d)}
 .join__cards{display:flex;gap:24px;justify-content:center}
 .jcard{flex:0 1 400px;border-radius:32px;padding:44px;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;color:var(--night)}
@@ -322,16 +324,23 @@ section{
   background-color: var(--plum);
   position: relative;
   min-height: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2em;
 }
 
 /* Background messages */
 
 .notes {
-  
-  position: absolute;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2em;
+  /* position: absolute; */
   inset: 0;
-  margin: 2em 0 2em 2em;
-  padding: 0;
+  /* margin: 2em 0 2em 2em; */
+  padding: 2em 4em;
 }
 
 .notes li {
@@ -340,16 +349,16 @@ section{
   font:italic 400 22px/1.4 var(--serif);
   color:var(--mist);
 
-  position: absolute;
-  width: 25%;
+  /* position: absolute; */
+  /* width: 25%; */
   margin: 0;
   break-inside: avoid;
 
-  font: italic 400 20px/1.35 var(--serif);
+  /* font: italic 400 20px/1.35 var(--serif); */
   color: var(--mist);
   opacity: 0.85;
 
-   transition: transform 0.35s ease, opacity 0.35s ease;
+  transition: transform 0.35s ease, opacity 0.35s ease;
   cursor: default;
 }
 
@@ -361,7 +370,7 @@ section{
 
 
 /* Individual message positions */
-
+/* 
 .notes li:nth-child(1) {
   top: 5%;
   left: 0;
@@ -400,7 +409,7 @@ section{
 .notes li:nth-child(8) {
   top: 0;
   left: 37%;
-}
+} */
 
 .notes li span {
   display: block;
@@ -416,12 +425,12 @@ section{
 /* Foreground cards */
 
 .join__cards {
-  position: absolute;
+  position: relative;
   z-index: 2;
-
+/* 
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%); */
 
   width: 75%;
   max-width: 760px;
@@ -864,7 +873,7 @@ section{
   .fact{min-height:136px}.fact--big{min-height:320px}
   .bubble,.bubble--right{margin-inline:0}
   .qgrid{grid-template-columns:1fr}
-  .notes{columns:1}.notes li:nth-child(3n+2){padding-left:0}
+  /* .notes{columns:1}.notes li:nth-child(3n+2){padding-left:0} */
   .join__cards,.footer__grid{flex-direction:column}
   .jcard{flex:none;padding:32px}
  
@@ -880,13 +889,7 @@ section{
 
 
 
-   .community-layout {
-    min-height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-  }
+
 
   .notes {
     position: relative;

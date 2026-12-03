@@ -716,3 +716,77 @@ copyQuestionsButton.addEventListener('click', async () => {
     copyQuestionsButton.textContent = 'Copy failed';
   }
 });
+
+//donating a voice
+
+const shareOverlay = document.getElementById('share-overlay');
+const openShareButton = document.getElementById('open-share-form');
+const closeShareButton = document.getElementById('close-share-form');
+
+const shareForm = document.getElementById('share-form');
+const shareInput = document.getElementById('share-message');
+const charCount = document.getElementById('char-count');
+
+const notesList = document.querySelector('.notes');
+const shareFeedback = document.getElementById('share-feedback');
+
+// Open form
+openShareButton.addEventListener('click', () => {
+  shareOverlay.hidden = false;
+  shareInput.focus();
+});
+
+// Close form
+function closeShareModal() {
+  shareOverlay.hidden = true;
+}
+
+closeShareButton.addEventListener('click', closeShareModal);
+
+// Close on outside click
+shareOverlay.addEventListener('click', (event) => {
+  if (event.target === shareOverlay) {
+    closeShareModal();
+  }
+});
+
+// Close with Escape
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !shareOverlay.hidden) {
+    closeShareModal();
+  }
+});
+
+// Character counter
+shareInput.addEventListener('input', () => {
+  charCount.textContent = shareInput.value.length;
+});
+
+// Submit message
+shareForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const message = shareInput.value.trim();
+
+  if (!message) return;
+
+  // Create a new message element
+  const newNote = document.createElement('li');
+
+  const quote = document.createTextNode(`“${message}”`);
+  newNote.appendChild(quote);
+
+  const author = document.createElement('span');
+  author.textContent = 'You';
+  newNote.appendChild(author);
+
+  // Replace the first existing message
+  notesList.replaceChild(newNote, notesList.children[0]);
+
+  shareFeedback.textContent = 'Thank you for sharing your voice!';
+
+  shareForm.reset();
+  charCount.textContent = '0';
+
+  closeShareModal();
+});

@@ -336,38 +336,79 @@
   </div>
 </section>
 
-<section class="join" id="join" aria-labelledby="join-title">
-  <div class="container">
-    <p class="eyebrow eyebrow--light" id="join-title">Words from the people around her</p>
-    <ul class="notes">
-      <li>“We have a rule in our friend group: cancel plans last minute without guilt whenever the fatigue hits.”</li>
-      <li>“Take it easy today, sending big hugs.” <span>Mia</span></li>
-      <li>“Remember that this transition is temporary, even on the days it feels endless.”</li>
-      <li>“Sending extra patience and love your way.” <span>Sophia</span></li>
-      <li>“On low-energy days, we’ll skip the heavy weights and just go for a slow walk instead.”</li>
-      <li>“I learned that keeping the bedroom freezing cold is the easiest way to show I love my wife.”</li>
-      <li>“You’re doing amazing, even on the tough days.” <span>Sam</span></li>
-      <li>“I learned that normalizing menopause starts with me asking how you’re <em>really</em> feeling.”</li>
-    </ul>
-    <div class="join__cards">
-      <article class="jcard jcard--lilac">
-  <h3>Make your own monster card.</h3>
-  <p>Pick a symptom, add a line, print it or send it.</p>
-  <button class="btn btn--dark" id="open-card-maker">
-    Create a card
-  </button>
-</article>
-      <article class="jcard jcard--coral">
-        <h3>Donate your voice.</h3>
-        <p>Share a sentence about what you live with. It may appear on this page.</p>
-        <a class="btn btn--dark" href="#share">Share your story</a>
-      </article>
-    </div>
+
+
+
+<div class="community-layout">
+
+  <ul class="notes">
+    <li>“We have a rule in our friend group: cancel plans last minute without guilt whenever the fatigue hits.”</li>
+    <li>“Take it easy today, sending big hugs.” <span>Mia</span></li>
+    <li>“Remember that this transition is temporary, even on the days it feels endless.”</li>
+    <li>“Sending extra patience and love your way.” <span>Sophia</span></li>
+    <li>“On low-energy days, we’ll skip the heavy weights and just go for a slow walk instead.”</li>
+    <li>“I learned that keeping the bedroom freezing cold is the easiest way to show I love my wife.”</li>
+    <li>“You’re doing amazing, even on the tough days.” <span>Sam</span></li>
+    <li>“I learned that normalizing menopause starts with me asking how you’re <em>really</em> feeling.”</li>
+  </ul>
+
+  <div class="join__cards">
+
+    <article class="jcard jcard--lilac">
+      <h3>Make your own monster card.</h3>
+      <p>Pick a symptom, add a line, print it or send it.</p>
+      <button class="btn btn--dark" id="open-card-maker">
+        Create a card
+      </button>
+    </article>
+
+    <article class="jcard jcard--coral">
+      <h3>Donate your voice.</h3>
+      <p>Share a sentence about what you live with. It may appear on this page.</p>
+      <button class="btn btn--dark" id="open-share-form">
+        Share your story
+      </button>
+    </article>
+
   </div>
-</section>
+</div>
 
+<!-- Share your story popup -->
 
+<div class="share-overlay" id="share-overlay" hidden>
+  <div class="share-modal" role="dialog"
+       aria-modal="true" aria-labelledby="share-title">
 
+    <button class="share-close" id="close-share-form"
+            aria-label="Close">&times;</button>
+
+    <h2 id="share-title">Share your words.</h2>
+    <p>Your experience or a few words of support can make someone feel less alone.</p>
+
+    <form id="share-form">
+      <label for="share-message">Your message</label>
+
+      <textarea
+        id="share-message"
+        maxlength="220"
+        rows="4"
+        placeholder="Write your message here..."
+        required
+      ></textarea>
+
+      <p class="character-count">
+        <span id="char-count">0</span>/220
+      </p>
+
+      <button type="submit" class="btn btn--dark">
+        Submit message
+      </button>
+    </form>
+
+    <p id="share-feedback" role="status" aria-live="polite"></p>
+
+  </div>
+</div>
 
 
 

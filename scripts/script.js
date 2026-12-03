@@ -161,25 +161,25 @@
         ],
       },
       {
-        q: 'It’s 3 a.m. She’s awake again after another night sweat.',
+        q: 'She mentioned waking up completely sweaty at 3 a.m. every single night.',
         context:
           'Night sweats can wake her again and again, and leave her exhausted the next day.',
         better: 'Shall I open the window and get you some water?',
         options: [
           {
-            text: 'Again? Maybe you should skip the coffee.',
+            text: 'Again? Maybe you should drink less coffee.',
             level: 0,
             note: 'It turns a symptom she can’t control into something she did wrong.',
           },
           {
-            text: 'Go back to sleep, you’ll be fine.',
+            text: 'At least it’s just sweating. You’ll be fine.',
             level: 1,
-            note: 'Well meant, but nothing changes for her right now. She may feel unheard.',
+            note: 'Well meant, but it minimises her experience and may make her feel unheard.',
           },
           {
-            text: 'Shall I open the window and get you some water?',
+            text: 'That sounds exhausting. Is there anything that might help you feel more comfortable?',
             level: 2,
-            note: 'Calm, practical and free of blame. It shows you noticed.',
+            note: 'It acknowledges her experience and opens the door to offering practical support.',
           },
         ],
       },
@@ -683,5 +683,36 @@ overlay.addEventListener('click', (event) => {
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && overlay.classList.contains('active')) {
     closeModal();
+  }
+});
+
+//copy the questions
+
+const copyQuestionsButton = document.getElementById('copy-questions');
+
+const questions = [
+  'How are you doing today?',
+  'Is there something I can help you with?',
+  'What seems to be bothering you the most right now?',
+  "You mentioned feeling off. How's it going now?",
+  'Is there anything I could take off your plate or help you with?',
+];
+
+copyQuestionsButton.addEventListener('click', async () => {
+  const questionsText = questions
+    .map((question, index) => `${index + 1}. "${question}"`)
+    .join('\n');
+
+  try {
+    await navigator.clipboard.writeText(questionsText);
+
+    copyQuestionsButton.textContent = 'Copied!';
+
+    setTimeout(() => {
+      copyQuestionsButton.textContent = 'Copy all questions';
+    }, 2000);
+  } catch (error) {
+    console.error('Could not copy questions:', error);
+    copyQuestionsButton.textContent = 'Copy failed';
   }
 });

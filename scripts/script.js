@@ -460,3 +460,228 @@
     });
   }
 })();
+
+//postcards
+
+const backgrounds = [
+  'BG06.png',
+  'BG05.png',
+  'BG04.png',
+  'BG05.png',
+  'BG04.png',
+  'BG03.png',
+  'BG02.png',
+  'BG01.png',
+  'BG00.png',
+];
+
+const illustrations = [
+  'brain-fog.png',
+  'digestion.png',
+  'ghost.png',
+  'heart.png',
+  'hot-flush.png',
+  'memory.png',
+  'needle.png',
+  'vertigo.png',
+  'tinnitus.png',
+];
+
+const messages = [
+  'You are not alone.',
+  'A little reminder to care.',
+  'Your feelings matter.',
+  'Take it one day at a time.',
+  "It's okay to ask for help.",
+  'You deserve to feel supported.',
+  'Be kind to yourself.',
+  "You don't have to do it all.",
+  'Your story matters.',
+  'Here for you, always.',
+];
+
+const state = {
+  background: backgrounds[0],
+  illustration: illustrations[0],
+  message: messages[0],
+};
+
+const postcard = document.getElementById('postcard');
+
+const illustrationPreview = document.getElementById('postcard-illustration');
+
+const messagePreview = document.getElementById('postcard-message');
+
+function updatePreview() {
+  postcard.style.backgroundImage = `url("assets/postcards/${state.background}")`;
+
+  postcard.style.backgroundSize = 'cover';
+  postcard.style.backgroundPosition = 'center';
+
+  illustrationPreview.src = `assets/postcards/${state.illustration}`;
+
+  messagePreview.textContent = state.message;
+}
+
+function createOptions(containerId, items, type) {
+  const container = document.getElementById(containerId);
+
+  items.forEach((item, index) => {
+    const button = document.createElement('button');
+
+    button.className = 'option';
+    button.type = 'button';
+
+    if (index === 0) {
+      button.classList.add('selected');
+    }
+
+    if (type === 'message') {
+      button.textContent = item;
+    } else {
+      const image = document.createElement('img');
+
+      image.src =
+        type === 'background'
+          ? `assets/postcards/${item}`
+          : `assets/postcards/${item}`;
+
+      image.alt = `${type} ${index + 1}`;
+
+      button.appendChild(image);
+    }
+
+    button.addEventListener('click', () => {
+      state[type] = item;
+
+      container.querySelectorAll('.option').forEach((option) => {
+        option.classList.remove('selected');
+      });
+
+      button.classList.add('selected');
+
+      updatePreview();
+    });
+
+    container.appendChild(button);
+  });
+}
+
+createOptions('background-options', backgrounds, 'background');
+
+createOptions('illustration-options', illustrations, 'illustration');
+
+createOptions('message-options', messages, 'message');
+
+updatePreview();
+
+//downloading button
+
+const downloadButton = document.getElementById('download-pdf');
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error(`Could not load image: ${src}`));
+
+    image.src = src;
+  });
+}
+
+downloadButton.addEventListener('click', async () => {
+  downloadButton.disabled = true;
+  downloadButton.textContent = 'Creating PDF...';
+
+  try {
+    const { jsPDF } = window.jspdf;
+
+    // A5 portrait format, in millimeters
+    const pdf = new jsPDF({
+      orientation: 'portrait',
+      unit: 'mm',
+      format: 'a5',
+    });
+
+    const width = 148;
+    const height = 210;
+
+    const background = await loadImage(`assets/postcards/${state.background}`);
+
+    const illustration = await loadImage(
+      `assets/postcards/${state.illustration}`,
+    );
+
+    // Add the background
+    pdf.addImage(background, 'JPEG', 0, 0, width, height);
+
+    // Add the illustration
+    const maxWidth = 100;
+    const maxHeight = 100;
+
+    const ratio = Math.min(
+      maxWidth / illustration.width,
+      maxHeight / illustration.height,
+    );
+
+    const imageWidth = illustration.width * ratio;
+    const imageHeight = illustration.height * ratio;
+
+    const x = (width - imageWidth) / 2;
+    const y = 55;
+
+    pdf.addImage(illustration, 'PNG', x, y, imageWidth, imageHeight);
+
+    // Add the message
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(22);
+    pdf.setTextColor(51, 51, 51);
+
+    const lines = pdf.splitTextToSize(state.message, 120);
+
+    pdf.text(lines, width / 2, 25, { align: 'center' });
+
+    // Download the file
+    pdf.save('my-postcard.pdf');
+  } catch (error) {
+    console.error(error);
+    alert('Something went wrong. Please try again.');
+  } finally {
+    downloadButton.disabled = false;
+    downloadButton.textContent = 'Download PDF';
+  }
+});
+
+const overlay = document.getElementById('card-overlay');
+
+const openButton = document.getElementById('open-card-maker');
+const closeButton = document.getElementById('close-card-maker');
+
+// Open popup
+openButton.addEventListener('click', () => {
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+});
+
+// Close popup
+function closeModal() {
+  overlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+closeButton.addEventListener('click', closeModal);
+
+// Close when clicking outside the modal
+overlay.addEventListener('click', (event) => {
+  if (event.target === overlay) {
+    closeModal();
+  }
+});
+
+// Close with Escape
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && overlay.classList.contains('active')) {
+    closeModal();
+  }
+});

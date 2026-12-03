@@ -100,7 +100,7 @@ h3{
     color:var(--white)
 }
 .hero__main{
-    display:flex;align-items:center;gap:72px;min-height:688px
+    display:flex;align-items:center;gap:72px;min-height:67vh;
 }
 .hero__copy{
     flex:1

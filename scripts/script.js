@@ -790,3 +790,23 @@ shareForm.addEventListener('submit', (event) => {
 
   closeShareModal();
 });
+
+//video
+
+const trailer = document.querySelector('[data-trailer]');
+const playButton = trailer.querySelector('.play');
+
+playButton.addEventListener('click', () => {
+  const videoId = 'kkwiQmGWK4c';
+
+  trailer.innerHTML = `
+    <iframe
+      src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0"
+      title="Menopause awareness trailer"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+  `;
+
+  trailer.classList.add('is-playing');
+});

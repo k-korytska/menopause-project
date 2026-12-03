@@ -23,62 +23,8 @@
       <link rel="icon" type="image/x-icon" href="/assets/favicon.svg">
 </head>
 <body>
-
- <div class="card-overlay" id="card-overlay">
-
-  <div class="card-modal">
-
-    <button class="modal-close" id="close-card-maker"
-      aria-label="Close postcard maker">
-      &times;
-    </button>
-
-    <div class="modal-header">
-      <h2>Create your postcard</h2>
-      <p>Choose your background, illustration and message.</p>
-    </div>
-
-    <div class="editor">
-
-      <div class="options">
-
-        <div>
-          <h3>Choose a background</h3>
-          <div id="background-options" class="option-grid"></div>
-        </div>
-
-        <div>
-          <h3>Choose an illustration</h3>
-          <div id="illustration-options" class="option-grid"></div>
-        </div>
-
-        <div>
-          <h3>Choose a message</h3>
-          <div id="message-options" class="option-grid"></div>
-        </div>
-
-      </div>
-
-      <div class="preview-section">
-        <h3>Your postcard</h3>
-
-        <div id="postcard" class="postcard">
-          <p id="postcard-message"></p>
-          <img id="postcard-illustration" alt="">
-        </div>
-
-        <button id="download-pdf" class="btn btn--dark">
-          Download PDF
-        </button>
-      </div>
-
-    </div>
-
-  </div>
-
-</div>
   
-    <header class="hero" id="top">
+  <header class="hero" id="top">
   <nav class="nav container" aria-label="Main">
     <a class="brand" href="#top">Menopause, unseen</a>
     <ul class="nav__links">
@@ -96,14 +42,24 @@
       <h1>It's not just a hot flush.</h1>
       <p class="hero__sub">Meet what she's been living with</p>
     </div>
-    <figure class="trailer" id="trailer">
-      <div class="trailer__frame" data-trailer>
-        <img src="assets/trailer-poster.png" alt="Still from the trailer">
-        <button class="play" type="button" aria-label="Play trailer"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 3l16 10L7 23z" fill="currentColor"/></svg></button>
-        <span class="trailer__tag">Trailer · first-person film, 3 min</span>
-      </div>
-      <figcaption>Watch it through her eyes. Then meet the monsters one by one.</figcaption>
-    </figure>
+  <figure class="trailer" id="trailer">
+  <div class="trailer__frame" data-trailer>
+    <img src="assets/trailer-poster.png" alt="Still from the trailer">
+
+    <button class="play" type="button" aria-label="Play trailer">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <path d="M7 3l16 10L7 23z" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <span class="trailer__tag">Trailer · first-person film, 3 min</span>
+  </div>
+
+  <figcaption>Watch it through her eyes. Then meet the monsters one by one.</figcaption>
+</figure>
+
+
+
   </div>
 
   <ul class="parade" aria-hidden="true">
@@ -411,6 +367,60 @@
 </div>
 
 
+ <div class="card-overlay" id="card-overlay">
+
+  <div class="card-modal">
+
+    <button class="modal-close" id="close-card-maker"
+      aria-label="Close postcard maker">
+      &times;
+    </button>
+
+    <div class="modal-header">
+      <h2>Create your postcard</h2>
+      <p>Choose your background, illustration and message.</p>
+    </div>
+
+    <div class="editor">
+
+      <div class="options">
+
+        <div>
+          <h3>Choose a background</h3>
+          <div id="background-options" class="option-grid"></div>
+        </div>
+
+        <div>
+          <h3>Choose an illustration</h3>
+          <div id="illustration-options" class="option-grid"></div>
+        </div>
+
+        <div>
+          <h3>Choose a message</h3>
+          <div id="message-options" class="option-grid"></div>
+        </div>
+
+      </div>
+
+      <div class="preview-section">
+        <h3>Your postcard</h3>
+
+        <div id="postcard" class="postcard">
+          <p id="postcard-message"></p>
+          <img id="postcard-illustration" alt="">
+        </div>
+
+        <button id="download-pdf" class="btn btn--dark">
+          Download PDF
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
 
 
 </main>
@@ -421,7 +431,7 @@
       <p class="brand">Menopause, unseen</p>
       <p class="footer__note">PeriMonsters is a student project by the Master Digital Design at Amsterdam University of Applied Sciences (HvA).  It is not medical advice. If you have questions about perimenopause, please talk to your doctor.</p>
     </div>
-    <div><p class="label label--light">Contact</p><p>[email]<br>[social]</p></div>
+    <div><p class="label label--light">Contact</p><p>perimonstersnl@gmail.com</div>
     <div><p class="label label--light">References</p><p>Europe PMC · WHO · nih.gov · <br>The American Journal of Medicine</p></div>
   </div>
 </footer>

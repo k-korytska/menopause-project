@@ -810,3 +810,120 @@ playButton.addEventListener('click', () => {
 
   trailer.classList.add('is-playing');
 });
+
+//dots hover
+
+const symptoms = [
+  // The nine monsters
+  'Brain fog',
+  'Hot flushes',
+  'Heart palpitations',
+  'Mood swings',
+  'Digestive changes and bloating',
+  'Tinnitus',
+  'Memory issues',
+  'Vertigo',
+  'Tingling in the fingers',
+
+  // Additional symptoms from the research
+  'Limited social contact',
+  'Minimal outside stimulation/leisure time activities',
+  'Sadness/hopelessness/decreased self-esteem',
+  'Apprehension/undefined fear',
+  'Loss of interest/involvement in activities/self-care',
+  'Difficulty managing stress',
+  'Somatic complaints/fatigue',
+  'Irritable/agitated/aggressive',
+  'Difficulty expressing intimacy',
+  'Dissatisfied with sexual relationships',
+  'Absent/abnormal response to sound',
+  'Absent/abnormal response to visual stimuli',
+  'Squinting, blinking, tearing or blurred vision',
+  'Limited reasoning or abstract thinking ability',
+  'Expresses discomfort or pain',
+  'Pallor and perspiration',
+  'Rash',
+  'Excessively dry skin',
+  'Excessively oily skin',
+  'Inflammation',
+  'Pruritus (itching)',
+  'Hypertrophy of nails',
+  'Delayed incisional healing',
+  'Increased facial hair',
+  'Increased body hair growth',
+  'Excessive hair shedding or loss',
+  'Changes in skin appearance, tone and texture',
+  'Limited range of motion',
+  'Decreased muscle strength',
+  'Decreased coordination',
+  'Decreased muscle tone',
+  'Increased muscle tone',
+  'Decreased sensation',
+  'Difficulty with thermoregulation',
+  'Abnormal breathing patterns',
+  'Edema',
+  'Irregular heart rate',
+  'Excessively rapid heart rate',
+  'Anginal pain',
+  'Abnormal heart sounds or murmurs',
+  'Abnormal clotting',
+  'Nausea or vomiting',
+  'Anorexia',
+  'Abnormal frequency or consistency of stool',
+  'Cramping or abdominal discomfort',
+  'Sore, swollen or bleeding gums',
+  'Burning or painful urination',
+  'Urinary incontinence',
+  'Urinary urgency or frequency',
+  'Difficulty initiating urination',
+  'Different or bad-smelling urine',
+  'Nocturia (nighttime urination)',
+  'Abnormal discharge',
+  'Abnormal menstrual pattern',
+  'Difficulty managing menopause/andropause',
+  'Abnormal lumps, swelling or tenderness of genital organs or breasts',
+  'Pain during or after sexual intercourse',
+  'Infection',
+  'Insufficient daily caloric or fluid intake',
+  'Excessive daily caloric or fluid intake',
+  'Sleep/rest pattern disrupts family',
+  'Frequent waking during the night',
+  'Foul body odor',
+];
+
+const dots = document.querySelectorAll('.dots i');
+
+dots.forEach((dot, index) => {
+  const symptom = symptoms[index];
+
+  if (!symptom) return;
+
+  dot.dataset.tooltip = symptom;
+  dot.setAttribute('aria-label', symptom);
+  dot.setAttribute('role', 'button');
+  dot.setAttribute('tabindex', '0');
+
+  dot.addEventListener('click', () => {
+    dots.forEach((otherDot) => {
+      if (otherDot !== dot) {
+        otherDot.classList.remove('is-active');
+      }
+    });
+
+    dot.classList.toggle('is-active');
+  });
+
+  dot.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      dot.click();
+    }
+  });
+});
+
+// Close tooltip when clicking outside the dots
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.dots i')) {
+    dots.forEach((dot) => dot.classList.remove('is-active'));
+  }
+});

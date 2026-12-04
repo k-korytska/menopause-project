@@ -797,7 +797,7 @@ const trailer = document.querySelector('[data-trailer]');
 const playButton = trailer.querySelector('.play');
 
 playButton.addEventListener('click', () => {
-  const videoId = 'QID5VAqTONc';
+  const videoId = 'DrYPzsblZBM';
 
   trailer.innerHTML = `
     <iframe

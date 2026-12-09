@@ -30,7 +30,7 @@ h1,h2,h3,p,figure,blockquote{
 a{
     color:inherit
 }
-:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+/* :focus-visible{outline:3px solid var(--plum);outline-offset:3px} */
 .container{width:100%;max-width:1440px;margin:0 auto;padding-inline:var(--pad); position: relative; overflow-x: clip;}
 
 /* type */
@@ -617,7 +617,7 @@ section{
   cursor: pointer;
 }
 
-.share-modal textarea {
+/* .share-modal textarea {
   width: 100%;
   box-sizing: border-box;
   margin-top: 10px;
@@ -628,6 +628,18 @@ section{
   resize: vertical;
 
   font: inherit;
+} */
+
+#supporter-name {
+  border-radius: 6px;
+  border: 2px solid transparent;
+  padding: 1em;
+  outline: none;
+}
+
+#supporter-name:focus {
+  border: 2px solid var(--muted-d);;
+  outline-offset: 3px;
 }
 
 .share-modal form label {

@@ -319,12 +319,16 @@
     </article>
 
     <article class="jcard jcard--coral">
-      <h3>Donate your voice.</h3>
-      <p>Share a sentence about what you live with. It may appear on this page.</p>
+      <h3>Add your voice.</h3>
+      <p>Stand with women experiencing menopause. Show that you care and support greater awareness.</p>
+        <p class="supporter-count">
+        <span id="supporter-count">0</span> people have shown their support
+        </p>
       <button class="btn btn--dark" id="open-share-form">
-        Share your story
+        Count me in
       </button>
     </article>
+    
 
   </div>
 </div>
@@ -338,28 +342,28 @@
     <button class="share-close" id="close-share-form"
             aria-label="Close">&times;</button>
 
-    <h2 id="share-title">Share your words.</h2>
-    <p>Your experience or a few words of support can make someone feel less alone.</p>
+    <h2 id="share-title">Count me in.</h2>
+    <p>Add your name to show your support.</p>
 
     <form id="share-form">
-      <label for="share-message">Your message</label>
+      <label for="share-message">Your name</label>
 
-      <textarea
-        id="share-message"
-        maxlength="220"
-        rows="4"
-        placeholder="Write your message here..."
-        required
-      ></textarea>
-
-      <p class="character-count">
-        <span id="char-count">0</span>/220
-      </p>
+      <input
+      type="text"
+      id="supporter-name"
+      maxlength="40"
+      placeholder="Enter your name"
+      required
+      >
+      <label class="consent-label">
+        <input type="checkbox" id="name-consent" required>
+        I agree to have my name stored privately as a record of support. It won't be displayed publicly.
+      </label>
 
       <button type="submit" class="btn btn--dark">
-        Submit message
+        Show my support
       </button>
-    </form>
+      </form>
 
     <p id="share-feedback" role="status" aria-live="polite"></p>
 
@@ -435,31 +439,8 @@
     <div><p class="label label--light">References</p><p>Europe PMC · WHO · nih.gov · <br>The American Journal of Medicine</p></div>
   </div>
 </footer>
-<script src="scripts/script.js" defer></script>
 
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyAvS40gET7u1RkDYY2wmeErAaI7LesMS0Q",
-    authDomain: "perimonsters.firebaseapp.com",
-    projectId: "perimonsters",
-    storageBucket: "perimonsters.firebasestorage.app",
-    messagingSenderId: "870394475956",
-    appId: "1:870394475956:web:af9d30d01efd45864deee1",
-    measurementId: "G-WGP6MKFP5L"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script>
+<script type="module" src="scripts/script.js"></script>
 
 </body>
 </html>

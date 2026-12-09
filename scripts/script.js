@@ -1,5 +1,15 @@
 /* Menopause, unseen — landing interactions (vanilla JS, no dependencies) */
 /* Menopause, unseen — landing interactions (vanilla JS, no dependencies) */
+
+import { db } from './firebase.js';
+
+import {
+  collection,
+  addDoc,
+  serverTimestamp,
+  onSnapshot,
+} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
 (() => {
   'use strict';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -719,16 +729,90 @@ copyQuestionsButton.addEventListener('click', async () => {
 
 //donating a voice
 
+// const shareOverlay = document.getElementById('share-overlay');
+// const openShareButton = document.getElementById('open-share-form');
+// const closeShareButton = document.getElementById('close-share-form');
+
+// const shareForm = document.getElementById('share-form');
+// const shareInput = document.getElementById('share-message');
+// const charCount = document.getElementById('char-count');
+
+// const notesList = document.querySelector('.notes');
+// const shareFeedback = document.getElementById('share-feedback');
+
+// // Open form
+// openShareButton.addEventListener('click', () => {
+//   shareOverlay.hidden = false;
+//   shareInput.focus();
+// });
+
+// // Close form
+// function closeShareModal() {
+//   shareOverlay.hidden = true;
+// }
+
+// closeShareButton.addEventListener('click', closeShareModal);
+
+// // Close on outside click
+// shareOverlay.addEventListener('click', (event) => {
+//   if (event.target === shareOverlay) {
+//     closeShareModal();
+//   }
+// });
+
+// // Close with Escape
+// document.addEventListener('keydown', (event) => {
+//   if (event.key === 'Escape' && !shareOverlay.hidden) {
+//     closeShareModal();
+//   }
+// });
+
+// // Character counter
+// shareInput.addEventListener('input', () => {
+//   charCount.textContent = shareInput.value.length;
+// });
+
+// // Submit message
+// shareForm.addEventListener('submit', (event) => {
+//   event.preventDefault();
+
+//   const message = shareInput.value.trim();
+
+//   if (!message) return;
+
+//   // Create a new message element
+//   const newNote = document.createElement('li');
+
+//   const quote = document.createTextNode(`“${message}”`);
+//   newNote.appendChild(quote);
+
+//   const author = document.createElement('span');
+//   author.textContent = 'You';
+//   newNote.appendChild(author);
+
+//   // Replace the first existing message
+//   notesList.replaceChild(newNote, notesList.children[0]);
+
+//   shareFeedback.textContent = 'Thank you for sharing your voice!';
+
+//   shareForm.reset();
+//   charCount.textContent = '0';
+
+//   closeShareModal();
+// });
+
 const shareOverlay = document.getElementById('share-overlay');
 const openShareButton = document.getElementById('open-share-form');
 const closeShareButton = document.getElementById('close-share-form');
 
 const shareForm = document.getElementById('share-form');
-const shareInput = document.getElementById('share-message');
-const charCount = document.getElementById('char-count');
-
-const notesList = document.querySelector('.notes');
+const shareInput = document.getElementById('supporter-name');
+const nameConsent = document.getElementById('name-consent');
 const shareFeedback = document.getElementById('share-feedback');
+
+const supporterCount = document.getElementById('supporter-count');
+
+const supportersRef = collection(db, 'supporters');
 
 // Open form
 openShareButton.addEventListener('click', () => {
@@ -757,38 +841,50 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-// Character counter
-shareInput.addEventListener('input', () => {
-  charCount.textContent = shareInput.value.length;
-});
+// Listen for supporters and update counter
+onSnapshot(
+  supportersRef,
+  (snapshot) => {
+    supporterCount.textContent = snapshot.size;
+  },
+  (error) => {
+    console.error('Error loading supporters:', error);
+  },
+);
 
-// Submit message
-shareForm.addEventListener('submit', (event) => {
+// Submit supporter name
+shareForm.addEventListener('submit', async (event) => {
   event.preventDefault();
 
-  const message = shareInput.value.trim();
+  const displayName = shareInput.value.trim();
 
-  if (!message) return;
+  if (!displayName || !nameConsent.checked) return;
 
-  // Create a new message element
-  const newNote = document.createElement('li');
+  const submitButton = shareForm.querySelector('button[type="submit"]');
 
-  const quote = document.createTextNode(`“${message}”`);
-  newNote.appendChild(quote);
+  submitButton.disabled = true;
+  shareFeedback.textContent = 'Adding your voice...';
 
-  const author = document.createElement('span');
-  author.textContent = 'You';
-  newNote.appendChild(author);
+  try {
+    await addDoc(supportersRef, {
+      displayName: displayName,
+      createdAt: serverTimestamp(),
+    });
 
-  // Replace the first existing message
-  notesList.replaceChild(newNote, notesList.children[0]);
+    shareFeedback.textContent = 'Thank you for adding your voice!';
 
-  shareFeedback.textContent = 'Thank you for sharing your voice!';
+    shareForm.reset();
 
-  shareForm.reset();
-  charCount.textContent = '0';
-
-  closeShareModal();
+    setTimeout(() => {
+      closeShareModal();
+      shareFeedback.textContent = '';
+    }, 800);
+  } catch (error) {
+    console.error('Error adding supporter:', error);
+    shareFeedback.textContent = 'Something went wrong. Please try again.';
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
 //video

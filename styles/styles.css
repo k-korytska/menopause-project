@@ -299,7 +299,14 @@ section{
 .fact{border-radius:24px;padding:24px 32px;display:flex;flex-direction:column;justify-content:center}
 .fact h3{font-size:24px;line-height:1.15}
 .fact p{font-size:14px;color:var(--muted);margin-top:6px}
-.fact--big{grid-row:1/4;background:var(--plum);border-radius:32px;padding:48px;justify-content:flex-end;color:var(--mist)}
+.fact--big{
+  grid-row:1/4;
+  background:var(--plum);
+  border-radius:32px;
+  /* padding:48px; */
+  /* justify-content:flex-end; */
+  color:var(--mist);
+}
 .fact--big h3{font-size:clamp(32px,3.4vw,48px);line-height:1.05}
 .fact--big p{font-size:17px;color:var(--muted-d);margin-top:16px}
 .fact--big .src{display:inline-block;margin-top:20px;color:var(--muted-d)}
@@ -318,15 +325,18 @@ section{
 .bubble--right{margin-right:0;margin-left:48px}
 
 /* support */
-.support{background:var(--sage)}
-.support__grid{display:flex;align-items:center;gap:88px}
+.support{background:var(--sage); padding: unset;}
+.support__tips {
+  padding: 6%;
+}
+.support__grid{display:flex; padding-inline: unset;}
 .support__grid>div{flex:1}
 .support h2{margin-top:18px}
 .support .lede{margin:20px 0 36px;max-width:440px}
 .phrases{display:flex;flex-direction:column;gap:12px}
 .phrases li{display:flex;gap:18px;align-items:center;background:var(--white);border-radius:20px;padding:22px 28px;font-size:20px}
 .tick{flex:none;width:28px;height:28px;border-radius:50%;background:#3F6A4B;color:var(--white);display:grid;place-items:center}
-.quiz{flex:1;background:var(--night);color:var(--mist);border-radius:32px;padding:2em;}
+.quiz{flex:1;background:var(--night);color:var(--mist);padding:6%;}
 .quiz h3{font-size:32px;line-height:1.2;margin-top:16px}
 .quiz__options{display:flex;flex-direction:column;gap:1em;margin-top:1em}
 .opt{min-height:54px;padding:0 30px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--mist);font:600 16px var(--sans);text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
@@ -914,11 +924,11 @@ section{
 
 @media (max-width: 1440px) {
   .bento {
-    grid-template-columns: 0.8fr 1fr;
+    grid-template-columns: 0.7fr 1fr;
   }
 
   .fact {
-    padding: 1em 0.5em;
+    padding: 2em;
   }
 }
 
@@ -962,12 +972,10 @@ section{
   
   .bento {
     grid-template-columns: 0.4fr 1fr;
+    grid-template-rows: repeat(3, 146px);
   }
 
-  .fact--big {
-    padding: 2em 1em;
-  }
-  
+
 }
 /* phone */
 

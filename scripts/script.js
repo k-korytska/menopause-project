@@ -587,6 +587,23 @@ updatePreview();
 
 //downloading button
 
+async function loadFont(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error('Could not load font');
+  }
+
+  const buffer = await response.arrayBuffer();
+  const bytes = new Uint8Array(buffer);
+
+  let binary = '';
+  for (const byte of bytes) {
+    binary += String.fromCharCode(byte);
+  }
+
+  return btoa(binary);
+}
+
 const downloadButton = document.getElementById('download-pdf');
 
 function loadImage(src) {
@@ -623,6 +640,13 @@ downloadButton.addEventListener('click', async () => {
       `assets/postcards/${state.illustration}`,
     );
 
+    // add font
+
+    const fontData = await loadFont('assets/fonts/PatrickHand-Regular.ttf');
+
+    pdf.addFileToVFS('PatrickHand-Regular.ttf', fontData);
+    pdf.addFont('PatrickHand-Regular.ttf', 'PatrickHand', 'regular');
+
     // Add the background
     pdf.addImage(background, 'JPEG', 0, 0, width, height);
 
@@ -644,7 +668,7 @@ downloadButton.addEventListener('click', async () => {
     pdf.addImage(illustration, 'PNG', x, y, imageWidth, imageHeight);
 
     // Add the message
-    pdf.setFont('helvetica', 'bold');
+    pdf.setFont('PatrickHand', 'regular');
     pdf.setFontSize(22);
     pdf.setTextColor(51, 51, 51);
 

@@ -414,6 +414,7 @@ section{
 
 
 .card__generator {
+  min-width: 100%;
   background-color: var(--mist);
   background-image: url('../assets/BG-Tiles.png');
   background-repeat: repeat;
@@ -436,7 +437,6 @@ section{
 /*community*/
 
 .community-layout {
-  background-color: var(--plum);
   position: relative;
   min-height: 650px;
   display: flex;
@@ -450,6 +450,8 @@ section{
 .support--voice{
   display: flex;
   padding: 6%;
+  background-color: var(--plum);
+  min-width: 100%;
 }
 
 .notes {
